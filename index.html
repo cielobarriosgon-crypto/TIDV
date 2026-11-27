@@ -8,7 +8,7 @@
 <style>
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "San Francisco", "Helvetica Neue", Arial, sans-serif; }
   button { font-family: inherit; }
-  model-viewer { width: 100vw; height: 100vh; background: #fff; --min-hotspot-opacity: 1; }
+  model-viewer { width: 100vw; height: 100vh; background: transparent; --min-hotspot-opacity: 1; }
   .hs { background:#d4af37; color:#000; border:none; border-radius:6px; padding:6px 12px;
         font-size:14px; font-weight:bold; box-shadow:0 1px 4px #0004; cursor:pointer; }
   .info { display:none; width:240px; margin-top:6px; background:#fff; color:#000;
@@ -19,7 +19,9 @@
 </style>
 </head>
 <body>
-<model-viewer src="remolque.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" shadow-intensity="1">
+<model-viewer src="remolque.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" shadow-intensity="1"  environment-image="neutral"
+  exposure="1"
+  style="background-color: transparent;">
 
   <!-- TIDV: en la punta de la torre -->
   <div class="c" slot="hotspot-tidv" data-position="-0.3 4.1 0" data-normal="-1 0 0" style="pointer-events:auto;">
