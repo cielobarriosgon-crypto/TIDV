@@ -1,59 +1,148 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TIDV</title>
+<title>TIDV - Realidad Aumentada</title>
+
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+
 <style>
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "San Francisco", "Helvetica Neue", Arial, sans-serif; }
-  button { font-family: inherit; }
-  html, body { margin: 0; background: #1b1b1b; }
-model-viewer { width: 100vw; height: 100vh; background-color: #1b1b1b; --poster-color: #1b1b1b; --min-hotspot-opacity: 1; }
-  .hs { background:#d4af37; color:#000; border:none; border-radius:6px; padding:6px 12px;
-        font-size:14px; font-weight:bold; box-shadow:0 1px 4px #0004; cursor:pointer; }
-  .info { display:none; width:240px; margin-top:6px; background:#fff; color:#000;
-          border-radius:6px; padding:8px 10px; font-size:13px; box-shadow:0 1px 4px #0004; text-align:left; }
-  .info.open { display:block; }
-  .c { text-align:center; }
-  .c .info { text-align:center; margin-left:auto; margin-right:auto; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #1b1b1b;
+    font-family: Arial, sans-serif;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  model-viewer {
+    width: 100vw;
+    height: 100vh;
+    background-color: #1b1b1b;
+    --poster-color: #1b1b1b;
+    --min-hotspot-opacity: 1;
+  }
+
+  .hs {
+    background: #d4af37;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 1px 4px #0004;
+    cursor: pointer;
+  }
+
+  .info {
+    display: none;
+    width: 240px;
+    margin-top: 6px;
+    background: #fff;
+    color: #000;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+    box-shadow: 0 1px 4px #0004;
+    text-align: left;
+  }
+
+  .info.open {
+    display: block;
+  }
+
+  .c {
+    text-align: center;
+  }
+
+  .c .info {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
 </style>
 </head>
+
 <body>
-<model-viewer src="remolque.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" shadow-intensity="1" 
-   <button slot="ar-button" class="hs">
+
+<model-viewer
+  src="remolque.glb"
+  ar
+  ar-modes="scene-viewer webxr quick-look"
+  ar-placement="floor"
+  camera-controls
+  tone-mapping="neutral"
+  shadow-intensity="1">
+
+  <!-- Botón de realidad aumentada -->
+  <button slot="ar-button" class="hs">
     Ver en mi espacio
   </button>
-  
 
-  <!-- TIDV: en la punta de la torre -->
-  <div class="c" slot="hotspot-tidv" data-position="-0.3 4.1 0" data-normal="-1 0 0" style="pointer-events:auto;">
-    <button class="hs" onclick="this.nextElementSibling.classList.toggle('open')">TIDV</button>
-    <div class="info">TORRE DE INSPECCION CONTRA DELITOS VEHICULARES</div>
-  </div>
+  <!-- TIDV -->
+  <div
+    class="c"
+    slot="hotspot-tidv"
+    data-position="-0.3 4.1 0"
+    data-normal="-1 0 0"
+    style="pointer-events:auto;">
 
-  <!-- Datos Generales: a media torre -->
-  <div class="c" slot="hotspot-datos" data-position="-0.3 2.6 -0.65" data-normal="-1 0 0" style="pointer-events:auto;">
-    <button class="hs" onclick="this.nextElementSibling.classList.toggle('open')">Datos Generales</button>
+    <button class="hs" onclick="this.nextElementSibling.classList.toggle('open')">
+      TIDV
+    </button>
+
     <div class="info">
-      Consulta local en bases de datos de vehículos robados.<br><br>
-      Actualización de base de datos remota.<br><br>
-      Generación de Alertamiento de vehículos con reporte de robo o inhibido detectado
+      TORRE DE INSPECCIÓN CONTRA DELITOS VEHICULARES
     </div>
   </div>
 
-  <!-- Funcionamiento: a media torre -->
-  <div slot="hotspot-func" data-position="-0.3 2.3 0.65" data-normal="-1 0 0" style="pointer-events:auto;">
-    <button class="hs" onclick="this.nextElementSibling.classList.toggle('open')">Funcionamiento</button>
+  <!-- Datos Generales -->
+  <div
+    class="c"
+    slot="hotspot-datos"
+    data-position="-0.3 2.6 -0.65"
+    data-normal="-1 0 0"
+    style="pointer-events:auto;">
+
+    <button class="hs" onclick="this.nextElementSibling.classList.toggle('open')">
+      Datos Generales
+    </button>
+
     <div class="info">
-      +Reconocimiento de Matrículas.<br>
-      +Detector de inhibición de Señales (DIS).<br>
-      +GPS.<br>
-      +Lectura de constancia de inscripción REPUVE.<br>
-      +Alertamiento móvil y monitoreo en plataforma en tiempo real.
+      Consulta local en bases de datos de vehículos robados.<br><br>
+      Actualización de base de datos remota.<br><br>
+      Generación de alertamiento de vehículos con reporte de robo o inhibido detectado.
+    </div>
+  </div>
+
+  <!-- Funcionamiento -->
+  <div
+    class="c"
+    slot="hotspot-func"
+    data-position="-0.3 2.3 0.65"
+    data-normal="-1 0 0"
+    style="pointer-events:auto;">
+
+    <button class="hs" onclick="this.nextElementSibling.classList.toggle('open')">
+      Funcionamiento
+    </button>
+
+    <div class="info">
+      + Reconocimiento de matrículas.<br>
+      + Detector de inhibición de señales (DIS).<br>
+      + GPS.<br>
+      + Lectura de constancia de inscripción REPUVE.<br>
+      + Alertamiento móvil y monitoreo en plataforma en tiempo real.
     </div>
   </div>
 
 </model-viewer>
+
 </body>
 </html>
