@@ -20,9 +20,11 @@ model-viewer { width: 100vw; height: 100vh; background-color: #1b1b1b; --poster-
 </style>
 </head>
 <body>
-<model-viewer src="remolque.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" shadow-intensity="1"  environment-image="neutral"
-  exposure="1"
-  style="background-color: transparent;">
+<model-viewer src="remolque.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" shadow-intensity="1" 
+   <button slot="ar-button" class="hs">
+    Ver en mi espacio
+  </button>
+  
 
   <!-- TIDV: en la punta de la torre -->
   <div class="c" slot="hotspot-tidv" data-position="-0.3 4.1 0" data-normal="-1 0 0" style="pointer-events:auto;">
